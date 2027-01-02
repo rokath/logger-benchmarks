@@ -1,0 +1,12 @@
+# Pinned third-party inputs. scripts/fetch.sh downloads each entry into
+# third_party/ and refuses a file whose SHA-256 differs from this list.
+# Columns: name  version  sha256  url
+# Trice tool entries are selected by host OS and CPU; only one is downloaded.
+trice-src                 v2.0.0  fc9e359101bdd29037760a22121fdb87eb757da2b7275a0b9d2216ffac33a1c5  https://github.com/rokath/trice/releases/download/v2.0.0/trice_target_sources_2.0.0.zip
+trice-tool-darwin-arm64   v2.0.0  e0778864fdb7c9b443df864d2ee89f997b6cc1b95bfe43eeeca314a6e92fff79  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_darwin_arm64.tar.gz
+trice-tool-darwin-amd64   v2.0.0  a8f17bf912dff168f6676cc7c0ae82ba312d4d4727ce0848fa0d5944e208634e  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_darwin_amd64.tar.gz
+trice-tool-linux-amd64    v2.0.0  12ac4a77f9ecf8060e076eaedee523b10037f5e737f5fdfa476981f5fa15eb30  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_linux_amd64.tar.gz
+trice-tool-linux-arm64    v2.0.0  bae9459e9fe5b7126501bb6aaf9e9acbc1e4e0fe977a7f5fbf9ce69aa9907c97  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_linux_arm64.tar.gz
+trice-tool-windows-amd64  v2.0.0  56927faa598e6e166ce58c29b00a318286cc9e1f79e3e4e9e88ac9339bcbb242  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_windows_amd64.zip
+trice-tool-windows-arm64  v2.0.0  b8d7038672b5a446265f36bbc9ffe237eb64c35aa0fa5324bdcad6dadc328e28  https://github.com/rokath/trice/releases/download/v2.0.0/trice_tool_windows_arm64.zip
+nanoprintf                v0.9.0  ae1859961f3c467e57e09ac1d92992eaa11fd91d94a1a8d1c15a9eac30bc006d  https://raw.githubusercontent.com/charlesnicholson/nanoprintf/9ce81d0ecd72e17ba2a4b8ab0110ccaad7aa6346/nanoprintf.h
