@@ -2,7 +2,17 @@
 
 Reproducible benchmarks of printf-style and deferred-formatting loggers on PC and MCUs.
 
-**Status:** planning. No benchmark code or results yet.
+**Status:** first native slice: Trice (`trice-fast`, `trice-typical`), system `snprintf` and nanoprintf on the PC.
+
+## Run
+
+Needs curl, unzip, CMake 3.16+ and a C compiler.
+
+```sh
+./scripts/run_all.sh
+```
+
+The script downloads the pinned inputs from [deps.lock](deps.lock), builds one program per implementation, checks that every Trice capture decodes completely, and writes `results/results.csv`: one row per implementation and case, with min/median/max nanoseconds per call and bytes per event. The `baseline` row is the empty loop that every case contains.
 
 ## What is measured
 

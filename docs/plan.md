@@ -1,6 +1,6 @@
 # Plan: Reproducible logger benchmarks
 
-Status: plan only, no benchmark code yet. Origin: benchmark handover in the [Trice](https://github.com/rokath/trice) repository, moved here on 2027-01-01.
+Status: first native slice runs (Trice fast/typical, system `snprintf`, nanoprintf). Origin: benchmark handover in the [Trice](https://github.com/rokath/trice) repository, moved here on 2027-01-01.
 
 ## Goal
 
@@ -18,6 +18,8 @@ Stage 2          | STM32G0B1 evaluation board; reuse the measurement method of T
 Later            | Rust/defmt as a separate branch of work; ATmega328P; ESP32.
 Metrics          | Time per call, CPU cycles where available, Flash/code and RAM size deltas.
 Mac cycles       | Default: time in ns. Optional with `sudo`: real cycles via the private kperf framework, clearly labelled.
+Build system     | CMake (native Linux, macOS and Windows including MSVC) instead of Make (2027-01-02).
+Trice tool       | Release binary of the pinned Trice version, downloaded by `scripts/fetch.sh` for `trice bind` (2027-01-02).
 
 The benchmark must avoid cherry-picking a slow `printf` implementation. It should compare equivalent information and make clear which work is performed on the target and which is deferred to the host.
 
@@ -417,12 +419,20 @@ A benchmark change should be rejected if it:
 
 ## First steps
 
-1. Confirm the licenses in the candidate table; write `deps.lock` and `scripts/fetch.sh` (pinned commit plus SHA-256, download into `third_party/`).
-2. Check whether Postform and RTEdbg build natively on the PC; check NanoLog on macOS ARM.
-3. Write the common cases and the native timing harness (time, cycles per platform, min/median/max).
-4. Add Trice profiles `trice-fast`, `trice-typical`, `trice-on-target` against a pinned Trice tag.
-5. Add the printf libraries, then the deferred loggers one by one; generate `results/results.csv` and `results/results.md`.
-6. Stage 2: port the harness to the STM32G0B1 board.
+Step                                                                                           | State
+---------------------------------------------------------------------------------------------- | ----------------------------------------------------
+`deps.lock` and `scripts/fetch.sh` (pinned version plus SHA-256, download into `third_party/`) | done for Trice v2.0.0 and nanoprintf v0.9.0
+Common cases and native timing harness (min/median/max time per call)                          | done; cycles per platform still open
+Trice profiles `trice-fast`, `trice-typical`                                                   | done; `scripts/check_trice.sh` decodes every capture
+Trice profile `trice-on-target`                                                                | open
+System `snprintf`, nanoprintf                                                                  | done
+Confirm licenses of the remaining candidates, then add them one by one                         | open
+Check whether Postform and RTEdbg build natively on the PC; check NanoLog on macOS ARM         | open
+Generate `results/results.md` from `results/results.csv`                                       | open
+CI: native builds and the decode check on Linux, macOS and Windows                             | open
+Stage 2: port the harness to the STM32G0B1 board                                               | open
+
+Lesson from the first slice: Trice encodes each half buffer in place. With long packets the default `TRICE_DATA_OFFSET` of 64 bytes is too small, and the damage is silent. The profiles therefore set 2048, and the decode check guards against a repeat.
 
 ## Sources
 
