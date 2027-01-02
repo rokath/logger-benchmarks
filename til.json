@@ -1,0 +1,50 @@
+{
+	"1060": {
+		"Type": "trice",
+		"Strg": "hex=%08x\\n"
+	},
+	"1084": {
+		"Type": "TRiceS",
+		"Strg": "text=%s\\n"
+	},
+	"1091": {
+		"Type": "TRice",
+		"Strg": "hex=%08x\\n"
+	},
+	"1327": {
+		"Type": "TRice",
+		"Strg": "value=%d\\n"
+	},
+	"1402": {
+		"Type": "trice",
+		"Strg": "x=%d y=%d\\n"
+	},
+	"1534": {
+		"Type": "trice",
+		"Strg": "constant\\n"
+	},
+	"1576": {
+		"Type": "trice",
+		"Strg": "value=%d\\n"
+	},
+	"1640": {
+		"Type": "TRice",
+		"Strg": "x=%d y=%d z=%d\\n"
+	},
+	"1702": {
+		"Type": "triceS",
+		"Strg": "text=%s\\n"
+	},
+	"1896": {
+		"Type": "trice",
+		"Strg": "x=%d y=%d z=%d\\n"
+	},
+	"1922": {
+		"Type": "TRice",
+		"Strg": "x=%d y=%d\\n"
+	},
+	"1931": {
+		"Type": "TRice",
+		"Strg": "constant\\n"
+	}
+}
